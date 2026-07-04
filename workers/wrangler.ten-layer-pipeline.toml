@@ -1,0 +1,10 @@
+name = "ten-layer-pipeline"
+main = "ten-layer-pipeline.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://your-frontend.vercel.app"
+
+[[services]]
+binding = "AI_ROUTER"
+service = "ai-router"

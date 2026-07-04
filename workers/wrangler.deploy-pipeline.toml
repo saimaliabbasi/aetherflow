@@ -1,0 +1,12 @@
+name = "deploy-pipeline"
+main = "deploy-pipeline.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://your-frontend.vercel.app"
+
+[[secrets]]
+name = "VERCEL_TOKEN"
+
+[[secrets]]
+name = "GITHUB_TOKEN"

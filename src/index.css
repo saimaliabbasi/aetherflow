@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties (Theme Variables) ─── */
+:root {
+  --bg-base:        #0a0f1a;
+  --bg-surface:     #0d1117;
+  --bg-elevated:    #111827;
+  --border:         #1e293b;
+  --border-glow:    rgba(99, 102, 241, 0.3);
+  --text-primary:   #e2e8f0;
+  --text-muted:     #64748b;
+  --accent:         #6366f1;
+  --accent-glow:    rgba(99, 102, 241, 0.2);
+  --success:        #10b981;
+  --warning:        #f59e0b;
+  --danger:         #ef4444;
+}
+
+/* Antigravity Amber Mode theme variables */
+.ag-mode {
+  --accent:         #d97706; /* Amber-600 */
+  --accent-glow:    rgba(217, 119, 6, 0.2);
+  --border-glow:    rgba(217, 119, 6, 0.35);
+  --bg-base:        #0d0c08;
+  --bg-surface:     #12100b;
+  --bg-elevated:    #17140e;
+  --border:         #292215;
+}
+
+@layer base {
+  html {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow: hidden;
+  }
+  body {
+    @apply antialiased m-0 p-0 h-screen w-screen overflow-hidden;
+  }
+  * { box-sizing: border-box; }
+}
+
+/* ─── Scrollbar ─── */
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full;
+    &:hover { @apply bg-slate-700; }
+  }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ─── Glassmorphism ─── */
+  .glass-panel {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .glass-button {
+    @apply bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30
+      hover:border-indigo-500/60 transition-all duration-200 backdrop-blur-sm;
+  }
+
+  /* ─── Resize Handle ─── */
+  .resize-handle-x {
+    @apply w-1 cursor-col-resize relative z-30 shrink-0;
+    background: transparent;
+    transition: background 0.15s;
+    &:hover, &:active { background: var(--accent); }
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 3px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--border);
+    }
+  }
+  .resize-handle-y {
+    @apply h-1 cursor-row-resize relative z-30 shrink-0;
+    background: transparent;
+    transition: background 0.15s;
+    &:hover, &:active { background: var(--accent); }
+  }
+}
+
+/* ─── Animations ─── */
+@keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-16px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes shimmer  { 0% { transform: translateX(-100%) } 100% { transform: translateX(100%) } }
+@keyframes shrink   { from { width: 100% } to { width: 0% } }
+
+/* Aurora background */
+@keyframes aurora-move-1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(80px, -60px) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes aurora-move-2 {
+  0%   { transform: translate(0, 0) scale(1.05); }
+  50%  { transform: translate(-60px, 80px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1.05); }
+}
+
+.aurora-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  top: -150px; left: -150px;
+  animation: aurora-move-1 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.aurora-2 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation: aurora-move-2 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.animate-fade-in  { animation: fadeIn  0.25s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-down { animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ─── Streaming cursor ─── */
+@keyframes blink { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }
+.streaming-cursor::after {
+  content: '▌';
+  animation: blink 0.8s ease-in-out infinite;
+  color: var(--accent);
+  margin-left: 1px;
+}
+
+/* ─── Monaco Editor overrides for glass feel ─── */
+.monaco-editor {
+  --vscode-editor-background: transparent !important;
+  --vscode-editorGutter-background: transparent !important;
+}
+.monaco-editor .margin,
+.monaco-editor-background { background-color: transparent !important; }
+
+/* ─── Tab bar active top border glow ─── */
+.tab-active-glow {
+  box-shadow: 0 -2px 8px var(--accent-glow);
+}
+
+/* ─── Code blocks in chat ─── */
+.code-block {
+  @apply my-3 rounded-xl overflow-hidden border border-slate-700/60 bg-[#0d1117];
+}
+.code-block-header {
+  @apply bg-slate-800/80 px-3 py-1.5 text-xs text-slate-400 font-mono border-b border-slate-700/50 flex items-center justify-between;
+}
+
+/* ─── Holographic logo, premium gradients & animations ─── */
+@keyframes holo-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.shimmer-logo {
+  background: linear-gradient(120deg, #818cf8, #c084fc, #f472b6, #818cf8);
+  background-size: 300% 300%;
+  animation: holo-shimmer 6s ease infinite;
+}
+.ag-mode .shimmer-logo {
+  background: linear-gradient(120deg, #fbbf24, #f59e0b, #d97706, #fbbf24) !important;
+  background-size: 300% 300% !important;
+  animation: holo-shimmer 4s ease infinite !important;
+}
+
+.glass-panel-accent {
+  border: 1px solid var(--border-glow) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 15px var(--accent-glow);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+

@@ -1,0 +1,14 @@
+name = "plain-english-generator"
+main = "plain-english-generator.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://your-frontend.vercel.app"
+
+[[services]]
+binding = "AI_ROUTER"
+service = "ai-router"
+
+[[services]]
+binding = "TEN_LAYER_PIPELINE"
+service = "ten-layer-pipeline"

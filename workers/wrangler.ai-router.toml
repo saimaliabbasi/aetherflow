@@ -1,0 +1,24 @@
+name = "ai-router"
+main = "ai-router.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://your-frontend.vercel.app"
+
+[[secrets]]
+name = "GROQ_API_KEY"
+
+[[secrets]]
+name = "GEMINI_API_KEY"
+
+[[secrets]]
+name = "XAI_API_KEY"
+
+[[secrets]]
+name = "MINIMAX_API_KEY"
+
+[[secrets]]
+name = "NVIDIA_API_KEY"
+
+[[secrets]]
+name = "OPENROUTER_API_KEY"
